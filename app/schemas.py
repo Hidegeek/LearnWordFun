@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel
 
 class UserCreate(BaseModel):
@@ -28,5 +30,16 @@ class Token(BaseModel):
     access_token: str
     token_type: str
 
-class WordbookResponse(BaseModel):
-    data: list
+class WordBook(BaseModel):
+    id: int
+    title: str
+    description: str | None
+    created_at: datetime
+
+
+class WordbookCreate(BaseModel):
+    title: str
+
+class AddWordsRequest(BaseModel):
+    wordbook_id: int
+    word_context : str

@@ -68,7 +68,7 @@ const newWord = ref({ word: '', meaning: '' })
 // 加载所有单词书
 async function loadBooks() {
   const res = await api.get('/wordbook')
-  books.value = res.data
+  books.value = res.data.data
 }
 
 // 选择单词书
@@ -81,14 +81,14 @@ async function selectBook(book) {
 // 创建单词书
 async function createBook() {
   if (!newBookTitle.value) return
-  const res = await api.post('/wordbook', { title: newBookTitle.value })
-  books.value.push(res.data)
+  const res = await api.post('/wordbook/wordbooks', { title: newBookTitle.value })
+  books.value.push(res.data.data)
   newBookTitle.value = ''
 }
 
 // 删除单词书
 async function deleteBook(id) {
-  await api.delete(`/wordbook/${id}`)
+  await api.delete(`/wordbook/wordbooks/${id}`)
   books.value = books.value.filter(b => b.id !== id)
   if (selectedBook.value?.id === id) {
     selectedBook.value = null

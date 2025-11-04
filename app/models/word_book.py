@@ -6,7 +6,7 @@ class WordBook(Base):
     __tablename__ = "word_books"
 
     id = Column(Integer, primary_key=True, index=True)
-    name = Column(String(100), nullable=False)
+    title = Column(String(100), nullable=False)
     description = Column(Text)
     created_at = Column(DateTime, default=datetime.now())
 

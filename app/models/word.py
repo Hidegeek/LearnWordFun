@@ -16,9 +16,6 @@ class Word(Base):
 
     id = Column(Integer, primary_key=True, index=True)
 
-    # 所属单词书
-    book_id = Column(Integer, ForeignKey("word_books.id", ondelete="CASCADE"), nullable=False)
-
     # 基础信息
     word = Column(String(100), nullable=False, index=True)  # 单词本身
     part_of_speech = Column(String(50))  # 词性（n., v., adj.等）
